@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Marieht Chocolatier - Story Scroll & Brand Intro Styles
+   ========================================================================== */
+
+.story-section {
+  position: relative;
+  background-color: var(--color-chocolate-dark);
+  color: var(--color-cream-light);
+  overflow: hidden;
+}
+
+/* Split Brand Intro Layout */
+.brand-intro-split {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.brand-intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.story-badge {
+  font-family: var(--font-sans);
+  color: var(--color-gold-primary);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.story-heading {
+  font-size: 2.8rem;
+  line-height: 1.2;
+}
+
+.story-paragraph {
+  font-size: 1.05rem;
+  color: var(--color-cream-dark);
+  line-height: 1.7;
+}
+
+.brand-intro-visual {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-heavy);
+  border: var(--border-gold-subtle);
+  aspect-ratio: 4 / 3;
+}
+
+.intro-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.brand-intro-visual:hover .intro-img {
+  transform: scale(1.04);
+}
+
+/* Immersive Story Scroll (Pinned timeline) */
+.story-scroll-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.story-timeline-track {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.story-timeline-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to bottom, var(--color-gold-dark), var(--color-gold-primary));
+  box-shadow: 0 0 10px var(--color-gold-primary);
+}
+
+.story-scroll-block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80vh;
+  padding: 100px 0;
+  z-index: 3;
+}
+
+.story-scroll-block:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.story-scroll-card {
+  width: 44%;
+  background-color: rgba(26, 15, 10, 0.85);
+  border: var(--border-gold-subtle);
+  border-radius: 8px;
+  padding: 40px;
+  box-shadow: var(--shadow-heavy);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--transition-smooth);
+}
+
+.story-scroll-block:hover .story-scroll-card {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: var(--shadow-gold);
+}
+
+.story-scroll-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-chocolate-dark);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  z-index: 4;
+  transition: var(--transition-smooth);
+}
+
+.story-scroll-block.active .story-scroll-node {
+  background-color: var(--color-gold-primary);
+  border-color: var(--color-chocolate-dark);
+  box-shadow: 0 0 12px var(--color-gold-primary);
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.story-scroll-media {
+  width: 44%;
+  aspect-ratio: 4/3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: var(--shadow-medium);
+}
+
+.story-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.story-scroll-block:hover .story-media-img {
+  transform: scale(1.03);
+}
+
+.story-step-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(212, 175, 55, 0.15);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.story-step-title {
+  font-size: 1.6rem;
+  color: var(--color-cream-light);
+  margin-bottom: 15px;
+}
+
+.story-step-desc {
+  font-size: 0.95rem;
+  color: var(--color-cream-dark);
+  line-height: 1.6;
+}
+
+/* Media Queries for Story */
+@media (max-width: 768px) {
+  .brand-intro-split {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .story-heading {
+    font-size: 2rem;
+  }
+  
+  .story-timeline-track {
+    left: 20px;
+    transform: none;
+  }
+  
+  .story-scroll-block {
+    flex-direction: column !important;
+    align-items: flex-start;
+    padding: 40px 0 40px 40px;
+    min-height: auto;
+    gap: 20px;
+  }
+  
+  .story-scroll-card, .story-scroll-media {
+    width: 100%;
+  }
+  
+  .story-scroll-node {
+    left: 20px;
+    top: 40px;
+    transform: translateX(-50%);
+  }
+  
+  .story-scroll-block.active .story-scroll-node {
+    transform: translateX(-50%) scale(1.2);
+  }
+}

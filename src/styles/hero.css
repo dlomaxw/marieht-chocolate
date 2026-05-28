@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Marieht Chocolatier - Hero Section Styles
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-chocolate-dark);
+}
+
+/* Cinematic Zoom-in Background */
+.hero-bg-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  filter: brightness(0.45) contrast(1.05);
+}
+
+/* Dark Overlay with subtle gold hues */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(30, 16, 10, 0.2) 0%, rgba(18, 10, 7, 0.8) 100%);
+  z-index: 2;
+}
+
+/* Floating Chocolate / Cocoa Elements */
+.floating-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.floating-leaf, .floating-chocolate {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.15;
+  filter: blur(1px);
+}
+
+.floating-leaf-1 {
+  top: 15%;
+  left: 10%;
+  width: 80px;
+  transform: rotate(30deg);
+}
+
+.floating-leaf-2 {
+  bottom: 20%;
+  right: 12%;
+  width: 100px;
+  transform: rotate(-45deg);
+}
+
+.floating-choc-1 {
+  top: 25%;
+  right: 18%;
+  width: 50px;
+  transform: rotate(15deg);
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+}
+
+.floating-choc-2 {
+  bottom: 15%;
+  left: 15%;
+  width: 60px;
+  transform: rotate(-25deg);
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+}
+
+/* Hero Content Area */
+.hero-content {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  max-width: 850px;
+  width: 90%;
+  color: var(--color-cream-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold-primary);
+  font-weight: 600;
+  opacity: 0;
+}
+
+.hero-title {
+  font-size: 4rem;
+  line-height: 1.15;
+  font-weight: 700;
+  font-family: var(--font-serif);
+  opacity: 0;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-cream-warm);
+  font-weight: 300;
+  max-width: 680px;
+  margin-bottom: 15px;
+  opacity: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+}
+
+/* Button Glow Effects */
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  z-index: 1;
+}
+
+.btn-glow:hover::before {
+  left: 120%;
+}
+
+/* Scroll Indicator */
+.scroll-indicator-wrap {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--color-cream-light);
+  opacity: 0.7;
+  transition: var(--transition-fast);
+}
+
+.scroll-indicator-wrap:hover {
+  opacity: 1;
+  color: var(--color-gold-primary);
+}
+
+.scroll-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.scroll-mouse {
+  width: 24px;
+  height: 40px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-wheel {
+  width: 4px;
+  height: 8px;
+  background-color: currentColor;
+  border-radius: 2px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollWheelAnim 2s infinite ease-in-out;
+}
+
+@keyframes scrollWheelAnim {
+  0% { top: 6px; opacity: 1; }
+  50% { top: 16px; opacity: 0; }
+  100% { top: 6px; opacity: 1; }
+}
+
+/* Media Queries for Hero */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-description {
+    font-size: 0.95rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+  .btn {
+    width: 100%;
+  }
+  .scroll-indicator-wrap {
+    bottom: 20px;
+  }
+}
